@@ -1,0 +1,28 @@
+.btn-cerrar-sesion {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    background: #ff8c00;
+    color: #fff;
+    padding: 0.7rem 1.3rem;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: background 0.3s;
+}
+.btn-cerrar-sesion:hover {
+    background: #ffa733;
+    color: #fff;
+}
+.btn-cerrar-sesion i {
+    margin-right: 8px;
+}
+
+.p{
+
+    font-size: 80px;
+    color: red;
+
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Iniciar Sesión | CineFlix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="/css/iniciarSesion.css" />
+  </head>
+
+  <body>
+<div class="main-wrapper">
+  <div class="login-container">
+    <img src="/img/logo/LOGO.png" alt="CineFlix Logo" class="logo" />
+    <h2>Iniciar Sesión</h2>
+    <div th:if="${error}" class="alert alert-danger" style="margin-bottom:1rem;">
+      <span th:text="${error}"></span>
+    </div>
+    <form method="post" action="/iniciarSesion">
+      <div class="mb-3">
+        <label for="correo" class="form-label">Correo</label>
+        <input
+          type="text"
+          class="form-control"
+          id="correo"
+          name="correo"
+          required
+          autofocus
+        />
+      </div>
+      <div class="mb-3">
+        <label for="contrasena" class="form-label">Contraseña</label>
+        <input
+          type="password"
+          class="form-control"
+          id="contrasena"
+          name="contrasena"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-login">Ingresar</button>
+      <div class="form-text mt-3">
+        La creación viene de una gran imaginación
+      </div>
+    </form>
+  </div>
+</div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container text-center">
+        <div class="footer-logo">
+          <img src="/img/logo/LOGO.png" alt="CineFlix Logo">
+          <h4>CineFlix</h4>
+          <p>Tu plataforma favorita para descubrir y reservar películas en cartelera.</p>
+        </div>
+        <div class="footer-social">
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-youtube-play"></i></a>
+        </div>
+        <div class="footer-copy">
+          <i class="fa fa-film"></i>
+          &copy; <span id="year"></span> CineFlix. Todos los derechos reservados.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const backgrounds = [ "img/cine3.jpg", "img/cine5.jpg", "img/cine6.jpg", "img/cinw9.jpg"];
+      let current = 0;
+      function changeBackground() {
+        document.body.style.backgroundImage = `linear-gradient(135deg, rgba(35,37,38,0.7), rgba(65,67,69,0.7)), url('${backgrounds[current]}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        current = (current + 1) % backgrounds.length;
+      }
+      changeBackground();
+      setInterval(changeBackground, 5000);
+    </script>
+  </body>
+</html>

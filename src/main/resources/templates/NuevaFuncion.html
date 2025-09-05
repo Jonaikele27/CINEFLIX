@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="CineFlix Template">
+    <meta name="keywords" content="Cine, Películas, HTML">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CINEFLIX</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="/css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="/css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="/css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+
+<a href="/admin" class="btn-volver">
+    <i class="fa fa-arrow-left" style="font-size: 29px; margin-right: 10px;">  </i> Volver
+</a>
+
+    <div class="breadcrumb-option spad set-bg" data-setbg="/breadcrumb-bg.jpg">
+        <div class="container">
+            <div class="row">
+  <div class="col-lg-12 text-center position-relative">
+       <!-- <a href="/admin" class="btn-volver" style="position:absolute; left: -35px;">
+        <i class="fa fa-arrow-left" style="font-size: 24px;"></i>
+    </a> -->
+    <div class="breadcrumb__text">
+        <h2>Nueva función</h2>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+
+<body class="nueva-pelicula">
+    <section class="portfolio nuevo">
+        <form th:action="@{/admin/guardarFuncion}" method="post" enctype="multipart/form-data" class="row"
+            id="formFuncion">
+
+            <!-- Vista previa de la imagen -->
+            <div class="col-md-4">
+                <div id="previewContainer">
+                    <img id="previewImage" src="/img/logo-1.png" alt="Vista previa">
+                </div>
+            </div>
+
+            <!-- Formulario de datos -->
+<div class="col-md-8">
+    <!-- Película -->
+    <div class="form-group mb-3">
+        <label class="titulo" for="pelicula">Película</label>
+        <select id="pelicula" name="pelicula.idPelicula" class="form-control" required>
+            <option value="">-- Selecciona una película --</option>
+            <option th:each="p : ${peliculas}" 
+                    th:value="${p.idPelicula}" 
+                    th:text="${p.titulo}" 
+                    th:attr="data-duracion=${p.duracionMin}">
+            </option>
+        </select>
+    </div>
+
+    <!-- Sala -->
+    <div class="form-group mb-3">
+        <label class="titulo" for="sala">Sala</label>
+        <select id="sala" name="sala.idSala" class="form-control" required>
+            <option value="">-- Selecciona una sala --</option>
+            <option th:each="s : ${salas}" th:value="${s.idSala}" th:text="${s.nombre}"></option>
+        </select>
+    </div>
+
+    <!-- Fecha -->
+    <div class="form-group mb-3">
+        <label class="titulo" for="fecha">Fecha</label>
+        <input type="date" class="form-control focus-color" id="fecha" name="fecha" min="" disabled required>
+
+    </div>
+
+    <!-- Hora -->
+    <div class="form-group mb-3">
+        <label class="titulo" for="hora">Hora</label>
+        <select class="form-control" id="hora" name="hora" disabled required>
+            <option value="">-- Selecciona un horario --</option>
+        </select>
+    </div>
+
+    <!-- Formato -->
+    <div class="form-group mb-3">
+        <label class="titulo" for="formato">Formato</label>
+        <select class="form-control" id="formato" name="formato" required>
+            <option value="">-- Selecciona un formato --</option>
+            <option value="2D">2D</option>
+            <option value="3D">3D</option>
+            <option value="IMAX">IMAX</option>
+            <option value="4DX">4DX</option>
+        </select>
+    </div>
+
+    <!-- Idioma -->
+    <div class="form-group mb-3">
+        <label class="titulo" for="idioma">Idioma</label>
+        <select class="form-control" id="idioma" name="idioma" required>
+            <option value="">-- Selecciona un idioma --</option>
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="sub">Español Subtitulado</option>
+            <option value="lat">Español Latino</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Guardar función</button>
+</div>
+
+
+        </form>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer__top__logo">
+                            <a href="#"><img src="img/logo/LOGO.png" alt="Logo CineFlix"></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer__top__social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__copyright">
+                <div class="row">
+                    <div class="col-lg-12 text-center">
+                        <p>&copy;
+                            <script>document.write(new Date().getFullYear());</script> CineFlix. Todos los derechos
+                            reservados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+
+    <script>
+const salaSelect = document.getElementById('sala');
+const peliculaSelect = document.getElementById('pelicula');
+const fechaInput = document.getElementById('fecha');
+const horaSelect = document.getElementById('hora');
+
+// Deshabilitar fecha y hora al inicio
+fechaInput.disabled = true;
+horaSelect.disabled = true;
+
+// Habilitar fecha solo si se selecciona sala
+salaSelect.addEventListener('change', () => {
+    fechaInput.disabled = salaSelect.value === '';
+    horaSelect.disabled = true;
+});
+
+// Actualizar horarios disponibles cuando cambia fecha, sala o película
+fechaInput.addEventListener('change', actualizarHorarios);
+salaSelect.addEventListener('change', actualizarHorarios);
+peliculaSelect.addEventListener('change', actualizarHorarios);
+
+async function actualizarHorarios() {
+    const fecha = fechaInput.value;
+    const idSala = salaSelect.value;
+    const idPelicula = peliculaSelect.value;
+
+    if (!fecha || !idSala || !idPelicula) {
+        horaSelect.innerHTML = '<option value="">-- Selecciona un horario --</option>';
+        horaSelect.disabled = true;
+        return;
+    }
+
+    // Obtener duración de la película
+    const duracionMin = peliculaSelect.querySelector(`option[value='${idPelicula}']`).dataset.duracion;
+
+    try {
+        const response = await fetch(`/api/funciones/horarios-disponibles?idSala=${idSala}&fecha=${fecha}&duracionMin=${duracionMin}`);
+        const horarios = await response.json();
+
+        // Limpiar y habilitar combo de horas
+        horaSelect.innerHTML = '<option value="">-- Selecciona un horario --</option>';
+        horarios.forEach(h => {
+            const opt = document.createElement('option');
+            opt.value = h;
+            opt.textContent = h;
+            horaSelect.appendChild(opt);
+        });
+        horaSelect.disabled = false;
+    } catch (err) {
+        console.error('Error al obtener horarios disponibles', err);
+    }
+}
+
+const hoy = new Date().toISOString().split('T')[0]; // 'YYYY-MM-DD'
+fechaInput.min = hoy;
+
+
+</script>
+
+    
+    <script src="/js/nueva-pelicula.js"></script>    
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/mixitup.min.js"></script>
+    <script src="js/masonry.pkgd.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

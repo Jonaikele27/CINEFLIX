@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="CineFlix Template">
+    <meta name="keywords" content="Cine, Películas, HTML">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CINEFLIX</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <link rel="stylesheet" href="css/index.css" type="text/css">
+</head>
+
+<body>
+    <!-- Page Preloader -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+    <a href="/logoutLogin" class="btn-cerrar-sesion">
+        <i class="fa fa-sign-out"></i> Cerrar Sesión
+    </a>
+    
+    <!-- Header Section Begin -->
+    <header>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2">
+                    <div class="header__logo">
+                        <a href="/"><img src="img/logo/LOGO.png" alt="CineFlix Logo"></a>
+                        <div class="header__nav__social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-10">
+                    <div class="header__nav__option">
+                        <nav class="header__nav__menu mobile-menu">
+                            <ul>
+                                <li class="active"><a href="/admin">Inicio</a></li>
+                                <li><a href="/admin/nuevaPelicula">NUEVA PELICULA</a></li>
+                                <li><a href="/admin/nuevaFuncion">NUEVA FUNCIÓN</a></li>
+                                <li><a href="#" onclick="mostrarReporteVentas()">REPORTE</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <div id="mobile-menu-wrap"></div>
+        </div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Hero Section Begin -->
+    <section class="hero" id="heroSlider">
+        <div class="hero__slider owl-carousel">
+            <div class="hero__item set-bg" data-setbg="img/hero/2.png"></div>
+            <div class="hero__item set-bg" data-setbg="img/hero/3.png"></div>
+            <div class="hero__item set-bg" data-setbg="img/hero/4.png"></div>
+            <div class="hero__item set-bg" data-setbg="img/hero/5.png"></div>
+        </div>
+    </section>
+    <br><br><br>
+    <!-- Hero Section End -->
+
+
+    <style>
+    #reporteVentas td {
+        color: #ffffff;
+        background-color: transparent;
+    }
+
+
+    </style>
+
+    <!-- Reporte Ventas (oculto por defecto) -->
+    <div class="container" id="reporteVentas" style="display: none;">
+        <h2 class="portfolio-title">Reporte de Ventas por Película y Fecha</h2>
+        <a href="/api/reportes/ventas/pdf" class="btn btn-danger mb-3" target="_blank">
+            <i class="fa fa-file-pdf-o"></i> Descargar PDF
+        </a>
+        <div class="table-responsive">
+            <table class="table table-bordered mt-3 table-striped table-hover">
+                <tbody id="tablaReporteVentas">
+
+
+
+                    <!-- Contenido cargado dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- Portfolio Section Begin -->
+    <section class="team spad set-bg" data-setbg="img/team-bg.jpg" id="estrenos">
+        <h2 class="portfolio-title">ESTRENOS</h2>
+        <div class="container">
+            <div class="row portfolio__gallery">
+                <div class="col-lg-4 col-md-6 col-sm-6 mix" th:each="pelicula : ${peliculasEstreno}">
+                    <div class="portfolio__item">
+                        <div class="portfolio__item__video set-bg" th:attr="data-setbg=${pelicula.imagenUrl}">
+                            <span class="new">NEW</span>
+                        </div>
+                        <div class="portfolio__item__text">
+                            <h4>
+                                <a th:href="@{'/pelicula/' + ${pelicula.idPelicula}}" th:text="${pelicula.titulo}"></a>
+                            </h4>
+                            <ul>
+                                <li th:text="'Duración: ' + ${pelicula.duracionMin} + ' min'">Duración</li>
+                            </ul>
+                            <p>ID recibido: <span th:text="${pelicula.idPelicula}">sin id</span></p>
+                            <div class="btn-group-acciones">
+                                <a th:href="@{/admin/edit/{id}(id=${pelicula.idPelicula})}"
+                                    class="btn-accion btn-editar">Editar <i class="fa fa-pencil"></i></a>
+                                <form th:action="@{/admin/eliminarPelicula/{id}(id=${pelicula.idPelicula})}"
+                                    method="post"
+                                    onsubmit="return confirm('¿Estás seguro que deseas eliminar esta película?')"
+                                    style="display: inline;">
+                                    <button type="submit" class="btn-accion btn-eliminar">
+                                        <i class="fa fa-trash"></i> Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <!-- Portfolio Section End -->
+
+    <!-- Cartelera -->
+    <section class="portfolio nuevo" id="cartelera">
+        <h2 class="portfolio-title">CARTELERA</h2>
+        <div class="row portfolio__gallery">
+            <div class="col-lg-4 col-md-6 col-sm-6 mix" th:each="pelicula : ${peliculasOtras}">
+                <div class="portfolio__item">
+                    <div class="portfolio__item__video set-bg" th:attr="data-setbg=${pelicula.imagenUrl}"></div>
+                    <div class="portfolio__item__text">
+                        <h4 th:text="${pelicula.titulo}">Título</h4>
+                        <ul>
+                            <li th:text="'Duración: ' + ${pelicula.duracionMin} + ' min'">Duración</li>
+                        </ul>
+                        <div class="btn-group-acciones">
+                            <a th:href="@{/admin/edit/{id}(id=${pelicula.idPelicula})}"
+                                class="btn-accion btn-editar">Editar <i class="fa fa-pencil"></i></a>
+                            <form th:action="@{/admin/eliminarPelicula/{id}(id=${pelicula.idPelicula})}" method="post"
+                                onsubmit="return confirm('¿Estás seguro que deseas eliminar esta película?')"
+                                style="display: inline;">
+                                <button type="submit" class="btn-accion btn-eliminar">
+                                    <i class="fa fa-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preventa -->
+    <section class="preventa-wrapper" id="preventa">
+        <div class="preventa-section">
+            <h2 class="preventa-title">Próximamente</h2>
+            <div class="pelicula-slider">
+                <div class="pelicula-card" th:each="pelicula : ${peliculasProximas}">
+                    <div class="pelicula-img set-bg" th:attr="data-setbg=${pelicula.imagenUrl}"></div>
+                    <div class="pelicula-info">
+                        <h4 th:text="${pelicula.titulo}">Título</h4>
+                        <ul>
+                            <li th:text="'Duración: ' + ${pelicula.duracionMin} + ' min'">Duración</li>
+                        </ul>
+                        <div class="btn-group-acciones">
+                            <a th:href="@{/admin/edit/{id}(id=${pelicula.idPelicula})}"
+                                class="btn-accion btn-editar">Editar <i class="fa fa-pencil"></i></a>
+                            <form th:action="@{/admin/eliminarPelicula/{id}(id=${pelicula.idPelicula})}" method="post"
+                                onsubmit="return confirm('¿Estás seguro que deseas eliminar esta película?')"
+                                style="display: inline;">
+                                <button type="submit" class="btn-accion btn-eliminar">
+                                    <i class="fa fa-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="/js/jquery.min.js"></script>
+   <script>
+    $(document).ready(function () {
+        $('.set-bg').each(function () {
+            const bg = $(this).attr('data-setbg');
+            $(this).css('background-image', 'url(' + bg + ')');
+        });
+    });
+
+     function mostrarReporteVentas() {
+        document.getElementById("reporteVentas").style.display = "block";
+        document.getElementById("heroSlider").style.display = "none";
+        document.getElementById("preventa").style.display = "none";
+        document.getElementById("cartelera").style.display = "none";
+        document.getElementById("estrenos").style.display = "none";
+
+        fetch('/api/reportes/ventas')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.getElementById("tablaReporteVentas");
+                tbody.innerHTML = "";
+
+                const gruposPorFecha = {};
+
+                // Agrupar los datos por fecha
+                data.forEach(item => {
+                    if (!gruposPorFecha[item.fecha]) {
+                        gruposPorFecha[item.fecha] = [];
+                    }
+                    gruposPorFecha[item.fecha].push(item);
+                });
+
+                // Recorrer grupos y construir filas
+                Object.keys(gruposPorFecha).sort().reverse().forEach(fecha => {
+                    const registros = gruposPorFecha[fecha];
+                    let subtotalAsientos = 0;
+                    let subtotalRecaudado = 0;
+
+                    // Fila separadora de fecha
+                    tbody.innerHTML += `
+                        <tr>
+                            <td colspan="4" style="background-color:#343a40; color:white; font-weight:bold; text-align:center; padding:10px;">
+                                Fecha: ${fecha}
+                            </td>
+                        </tr>
+                        <tr style="background-color: transparent; color: white; font-weight: bold;">
+                            <td> Película</td>
+                            <td> Asientos Vendidos</td>
+                            <td> Recaudado</td>
+                        </tr>
+
+                    `;
+
+                    registros.forEach((item, index) => {
+                        subtotalAsientos += item.asientosVendidos;
+                        subtotalRecaudado += item.recaudadoPorPelicula;
+
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${item.pelicula}</td>
+                                <td>${item.asientosVendidos}</td>
+                                <td>₡${item.recaudadoPorPelicula}</td>
+                                
+                            </tr>
+                        `;
+                    });
+
+                    // Fila total del día
+                    tbody.innerHTML += `
+                        <tr style="font-weight:bold; background-color: #1d1d1d; color: #fff;">
+                            <td>Total del Día</td>
+                            <td>${subtotalAsientos}</td>
+                            <td>₡${subtotalRecaudado}</td>
+                         
+                        </tr>
+                    `;
+                });
+            })
+            .catch(error => {
+                console.error("Error al obtener el reporte:", error);
+            });
+    }
+</script>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer__top__logo">
+                            <a href="#"><img src="img/logo.png" alt="Logo CineFlix"></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer__top__social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__copyright">
+                <div class="row">
+                    <div class="col-lg-12 text-center">
+                        <p>&copy;
+                            <script>document.write(new Date().getFullYear());</script> CineFlix. Todos los derechos reservados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Js Plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/mixitup.min.js"></script>
+    <script src="js/masonry.pkgd.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

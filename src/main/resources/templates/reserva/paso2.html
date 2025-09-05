@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reserva - Paso 2</title>
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/elegant-icons.css">
+    <link rel="stylesheet" href="/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/css/magnific-popup.css">
+    <link rel="stylesheet" href="/css/slicknav.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .bloqueado1 {
+            background-color: #ff6666 !important;
+            color: white;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header>
+        <div class="container mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="/" class="d-flex align-items-center">
+                    <img src="/img/logo/LOGO.png" alt="CineFlix Logo" style="height: 80px;">
+                </a>
+            </div>
+            <hr style="border-color: #444;">
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <div class="pasos d-flex justify-content-between mb-4">
+            <span>Paso 1<br><strong>Boletos</strong></span>
+            <span class="activo">Paso 2<br><strong>Asientos</strong></span>
+            <span>Paso 3<br><strong>Pago</strong></span>
+        </div>
+
+        <div class="row">
+            <!-- Selección de asientos -->
+            <div class="col-lg-8">
+                <h3>Selecciona tus asientos</h3>
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <!-- ⏱️ Temporizador -->
+                <div class="mb-3 alert alert-warning" style="font-size: 16px; font-weight: bold;">
+                    <i class="fa fa-clock-o"></i> Tiempo restante para confirmar tu selección: 
+                    <span id="temporizador">5:00</span>
+                </div>
+
+                <p>Para cambiar tu lugar asignado da clic en el asiento deseado.</p>
+
+                <div class="leyenda mb-3">
+                    <span class="seleccionado">Selección</span>
+                    <span class="ocupado">Ocupado</span>
+                    <span class="tradicional">Disponible</span>
+                </div>
+
+                <div class="pantalla">Pantalla</div>
+
+                <form method="post" th:action="@{/reserva/paso2}">
+<!-- 
+                    <div class="asientos-grid">
+                        
+                        <div th:each="letra : ${letrasFilas}" class="fila-asientos"
+                            style="align-items: center; margin-bottom: 6px;">
+                            <span class="letra-fila" th:text="${letra}"
+                                style="font-weight: bold; width: 30px; display: inline-block; text-align: right; margin-right: 8px;"></span>
+                            <div style="display: flex; gap: 4px;">
+                                <button type="button" th:each="asiento : ${asientos}"
+                                    th:if="${asiento.fila} == ${letra}" th:id="'asiento-' + ${asiento.id_asiento}"
+                                    th:classappend="${ocupados.contains(asiento.id_asiento)} ? 'ocupado1' : 
+                                                    (${bloqueados.contains(asiento.id_asiento)} ? 'bloqueado1' : 'tradicional1')"
+                                    th:disabled="${ocupados.contains(asiento.id_asiento) || bloqueados.contains(asiento.id_asiento)}"
+                                    th:attr="data-id=${asiento.id_asiento}" onclick="toggleSeleccion(this)"
+                                    style="margin: 0; position: relative;">
+                                    <span th:if="${ocupados.contains(asiento.id_asiento) || bloqueados.contains(asiento.id_asiento)}"
+                                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                                        <span th:text="${asiento.columna}" style="color: white; font-weight: bold; font-size: 15px; line-height: 1;"></span>
+                                    </span>
+                                    <span th:unless="${ocupados.contains(asiento.id_asiento) || bloqueados.contains(asiento.id_asiento)}"
+                                        th:text="${asiento.columna}"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="asientos-grid">
+    <!-- Cada fila -->
+    <div th:each="filaEntry : ${asientosPorFila}" class="fila-asientos"
+         style="align-items: center; margin-bottom: 6px;">
+
+        <!-- Letra de la fila -->
+        <span class="letra-fila" th:text="${filaEntry.key}"
+              style="font-weight: bold; width: 30px; display: inline-block; text-align: right; margin-right: 8px;">
+        </span>
+
+        <!-- Asientos de la fila -->
+        <div style="display: flex; gap: 4px;">
+            <button type="button"
+                    th:each="asiento : ${filaEntry.value}"
+                    th:id="'asiento-' + ${asiento.id_asiento}"
+                    th:classappend="${ocupados.contains(asiento.id_asiento)} ? 'ocupado1' : 
+                                    (${bloqueados.contains(asiento.id_asiento)} ? 'bloqueado1' : 'tradicional1')"
+                    th:disabled="${ocupados.contains(asiento.id_asiento) || bloqueados.contains(asiento.id_asiento)}"
+                    th:attr="data-id=${asiento.id_asiento}"
+                    onclick="toggleSeleccion(this)"
+                    style="margin: 0; position: relative;">
+                <span th:if="${ocupados.contains(asiento.id_asiento) || bloqueados.contains(asiento.id_asiento)}"
+                      style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                    <span th:text="${asiento.columna}" 
+                          style="color: white; font-weight: bold; font-size: 15px; line-height: 1;"></span>
+                </span>
+                <span th:unless="${ocupados.contains(asiento.id_asiento) || bloqueados.contains(asiento.id_asiento)}"
+                      th:text="${asiento.columna}">
+                </span>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+                    <input type="hidden" name="asientos" id="asientosSeleccionados" />
+                    <button type="submit" class="continuar" disabled id="btnContinuar"
+                        title="Selecciona todos los asientos requeridos para continuar">CONTINUAR</button>
+                         <button type="button" class="btn btn-danger w-100 mt-2" id="cancelarReservaBtn">CANCELAR RESERVA</button>
+                    <p id="btnMessage" style="color: red; font-size: 0.9em; display: none;">Debes seleccionar todos los
+                        asientos requeridos para continuar.</p>
+                </form>
+            </div>
+
+            <!-- Resumen -->
+            <div class="col-lg-4">
+                <div class="resumen">
+                    <h4>Resumen de compra</h4>
+                    <br>
+                    <img th:src="${reserva.pelicula.imagenUrl}" class="img-fluid mb-2" alt="poster" />
+                    <p><strong>Película:</strong> <span th:text="${reserva.pelicula.titulo}">Título</span></p>
+                    <p><strong>Complejo:</strong> <span th:text="${reserva.sala.nombre}">Sala</span></p>
+                    <p><strong>Fecha:</strong> <span th:text="${reserva.fecha}">Fecha</span></p>
+                    <p><strong>Función:</strong> <span th:text="${reserva.hora}">Hora</span></p>
+
+                    <h5>Total: <span th:text="'₡' + ${reserva.total}">₡0000</span></h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script th:inline="javascript">
+        const seleccionados = new Set();
+        const maxSeleccion = /*[[${totalBoletos}]]*/ 0;
+
+        function toggleSeleccion(element) {
+            if (element.classList.contains('ocupado1') || element.classList.contains('bloqueado1')) return;
+
+            const id = element.getAttribute('data-id');
+
+            if (element.classList.contains('seleccionado1')) {
+                element.classList.remove('seleccionado1');
+                seleccionados.delete(id);
+            } else {
+                if (seleccionados.size >= maxSeleccion) return;
+                element.classList.add('seleccionado1');
+                seleccionados.add(id);
+            }
+
+            document.getElementById('asientosSeleccionados').value = Array.from(seleccionados).join(',');
+            const btnContinuar = document.getElementById('btnContinuar');
+            const btnMessage = document.getElementById('btnMessage');
+            btnContinuar.disabled = seleccionados.size !== maxSeleccion;
+            btnMessage.style.display = seleccionados.size !== maxSeleccion ? 'block' : 'none';
+        }
+
+        let tiempo = 300;
+        function actualizarTemporizador() {
+            const minutos = Math.floor(tiempo / 60);
+            const segundos = tiempo % 60;
+            document.getElementById("temporizador").textContent = `${minutos}:${segundos.toString().padStart(2, '0')}`;
+            tiempo--;
+
+            if (tiempo < 0) {
+                clearInterval(intervalo);
+                alert("⏰ El tiempo para seleccionar tus asientos ha expirado. Serás redirigido al inicio.");
+                window.location.href = "/";
+            }
+        }
+
+        
+        const intervalo = setInterval(actualizarTemporizador, 1000);
+        window.onload = actualizarTemporizador;
+
+                document.getElementById("cancelarReservaBtn").addEventListener("click", function () {
+            fetch("/reserva/cancelar", {
+                method: "POST"
+            }).then(() => {
+                window.location.href = "/";
+            }).catch(err => {
+                alert("Error al cancelar la reserva");
+                console.error(err);
+            });
+        });
+    </script>
+
+    
+
+    <footer class="mt-5 py-4" style="background-color: #111; color: #ccc;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <a href="#"><i class="fa fa-facebook mr-3 text-light"></i></a>
+                <a href="#"><i class="fa fa-twitter mr-3 text-light"></i></a>
+                <a href="#"><i class="fa fa-instagram mr-3 text-light"></i></a>
+                <a href="#"><i class="fa fa-youtube-play text-light"></i></a>
+            </div>
+            <p class="mb-0">&copy; <span id="year"></span> CineFlix. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

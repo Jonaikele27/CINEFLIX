@@ -1,0 +1,136 @@
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    transition: background-image 1s ease;
+}
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9rem;
+}
+
+
+body {
+    background: linear-gradient(135deg, #232526, #414345);
+}
+
+.login-container {
+    background: rgba(4, 0, 19, 0.8);
+    padding: 3.5rem 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(13, 13, 22, 0.37);
+    color: #fff;
+    width: 100%;
+    max-width: 600px;
+    min-width: 280px;
+    box-sizing: border-box;
+    font-size: x-large;
+}
+
+.login-container h2 {
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    color: #ff8c00;
+}
+
+.form-control {
+    background: #222;
+    border: none;
+    color: #fff;
+}
+
+.form-control:focus {
+    background: #333;
+    color: #fff;
+    border-color: #ff8c00;
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.25);
+}
+
+.btn-login {
+    background: #ff8c00;
+    color: #fff;
+    font-weight: bold;
+    font-size: large;
+    border: none;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.btn-login:hover {
+    background: #ffa733;
+}
+
+.login-container .form-text {
+    color: #bbb;
+}
+
+.logo {
+    display: block;
+    margin: 0 auto 1.5rem auto;
+    width: 100px;
+}
+
+
+footer {
+    background: rgba(20,20,30,0.95);
+    color: #fff;
+    padding: 3rem 0 2rem 0;
+    border-top: 2px solid #ff8c00;
+    width: 100%;
+}
+
+footer a {
+    color: #ff8c00;
+    margin: 0 10px;
+    font-size: 1.5rem;
+}
+
+footer .footer-logo img {
+    width: 60px;
+    margin-bottom: 0.5rem;
+}
+
+footer .footer-logo h4 {
+    color: #ff8c00;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+footer .footer-logo p {
+    font-size: 1.1rem;
+    color: #bbb;
+}
+
+footer .footer-copy {
+    font-size: 0.95rem;
+    color: #888;
+    margin-top: 1rem;
+}
+
+footer .footer-copy i {
+    color: #ff8c00;
+    margin-right: 5px;
+}
+
+
+@media (max-width: 600px) {
+    .login-container {
+        max-width: 98vw;
+        padding: 2rem 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .login-container {
+        max-width: 700px;
+        padding: 4rem 3rem;
+    }
+}
