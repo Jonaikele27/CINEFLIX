@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserva - Paso 3</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body class="body-dark text-light">
+    <header>
+        <div class="container mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="/" class="d-flex align-items-center">
+                    <img src="/img/logo/LOGO.png" alt="CineFlix Logo" style="height: 80px;">
+                </a>
+            </div>
+            <hr style="border-color: #444;">
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <div class="pasos d-flex justify-content-between mb-4">
+            <span>Paso 1<br><strong>Boletos</strong></span>
+            <span>Paso 2<br><strong>Asientos</strong></span>
+            <span class="activo">Paso 3<br><strong>Pago</strong></span>
+        </div>
+
+        <div class="row">
+            <!-- Formulario -->
+            <div class="col-lg-7">
+                <h3>Información personal</h3>
+                <form id="formConfirmar">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>* Nombre(s)</label>
+                            <input type="text" class="form-control" name="nombre" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>* Apellidos</label>
+                            <input type="text" class="form-control" name="apellido" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>* Correo electrónico</label>
+                        <input type="email" class="form-control" name="correo" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label>Método de pago</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="metodoPago" value="tarjeta" id="metodoTarjeta" required>
+                            <label class="form-check-label" for="metodoTarjeta">Tarjeta crédito / débito (simulado)</label>
+                        </div>
+                    </div>
+
+                    <!--Tarjeta-->
+                    <div id="tarjeta-formulario" style="display: none; margin-top: 20px;">
+                        <h5>Detalles de la tarjeta</h5>
+                        <div class="mb-3">
+                            <label>Número de tarjeta</label>
+                            <input type="text" class="form-control" name="numeroTarjeta" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Fecha de expiración</label>
+                                <input type="text" class="form-control" name="expiracion" placeholder="MM/AA" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>CVV</label>
+                                <input type="text" class="form-control" name="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label>Nombre en la tarjeta</label>
+                            <input type="text" class="form-control" name="nombreTarjeta" required>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <button type="submit" class="continuar w-100">CONFIRMAR PAGO</button>
+                    <button type="button" class="btn btn-danger w-100 mt-2" id="cancelarReservaBtn">CANCELAR RESERVA</button>
+                </form>
+            </div>
+
+            <!-- Resumen -->
+            <div class="col-lg-5">
+                <div class="resumen">
+                    <h4>Resumen de compra</h4>
+                    <br>
+                    <img th:src="${reserva.pelicula.imagenUrl}" class="img-fluid mb-2" alt="poster">
+                    <p><strong>Película:</strong> <span th:text="${reserva.pelicula.titulo}">Título</span></p>
+                    <p><strong>Complejo:</strong> <span th:text="${reserva.sala.nombre}">Sala</span></p>
+                    <p><strong>Función:</strong> <span th:text="${reserva.fecha} + ' - ' + ${reserva.hora}">Fecha y Hora</span></p>
+
+                    <p><strong>Asientos:</strong>
+                        <span th:each="a : ${reserva.asientosSeleccionados}">
+                            <span th:text="${a.fila + '' + a.columna} + ' '"></span>
+                        </span>
+                    </p>
+                    <hr>
+                    <p>Cargo por servicio: ₡450 por boleto</p>
+                    <h5>Total: <span th:text="'₡' + ${reserva.total}">₡0000</span></h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de éxito -->
+    <div class="modal fade" id="modalExito" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="modalLabel">🎉 ¡Compra confirmada!</h5>
+                </div>
+                <div class="modal-body text-center">
+                    Tu boleto fue generado en PDF en una nueva pestaña. Gracias por usar CineFlix.
+                </div>
+                <div class="modal-footer border-0">
+                    <a href="/" class="btn btn-success w-100">CONTINUAR</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scripts funcionales -->
+    <script th:inline="javascript">
+        document.getElementById("metodoTarjeta").addEventListener("change", function () {
+            const tarjetaForm = document.getElementById("tarjeta-formulario");
+            tarjetaForm.style.display = this.checked ? "block" : "none";
+        });
+
+        document.getElementById("formConfirmar").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+            const params = new URLSearchParams(formData);
+            const win = window.open("", "_blank");
+
+            fetch("/reserva/confirmar", {
+                method: "POST",
+                body: params
+            })
+            .then(resp => {
+                if (!resp.ok) throw new Error("Error al procesar la reserva");
+                return resp.blob();
+            })
+            .then(blob => {
+                const blobUrl = URL.createObjectURL(blob);
+                win.location.href = blobUrl;
+
+                const modal = new bootstrap.Modal(document.getElementById("modalExito"));
+                modal.show();
+            })
+            .catch(err => {
+                alert("Ocurrió un error al confirmar la reserva.");
+                console.error(err);
+                win.close();
+            });
+        });
+
+        document.getElementById("cancelarReservaBtn").addEventListener("click", function () {
+            fetch("/reserva/cancelar", {
+                method: "POST"
+            }).then(() => {
+                window.location.href = "/";
+            }).catch(err => {
+                alert("Error al cancelar la reserva");
+                console.error(err);
+            });
+        });
+
+
+    window.addEventListener("beforeunload", function () {
+        const idFuncion = /*[[${reserva.idFuncion}]]*/ 0;
+        const asientos = /*[[${#strings.listJoin(reserva.asientosSeleccionados.![id_asiento], ',')}]]*/ '';
+
+        if (idFuncion > 0 && asientos.length > 0) {
+            navigator.sendBeacon("/reserva/liberar-temporal", new URLSearchParams({
+                idFuncion: idFuncion,
+                asientos: asientos
+            }));
+        }
+    });
+</script>
+
+</body>
+</html>
