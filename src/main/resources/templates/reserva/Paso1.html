@@ -2,6 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reserva - Paso 1</title>
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/style.css">
@@ -22,6 +23,7 @@
             border: 1px solid #000000;
         }
         .info-pelicula img {
+        width: 100%;
         max-width: 400px;
         height: auto;
         border-radius: 10px;
@@ -29,6 +31,12 @@
         margin: 0 auto 10px auto;
     }
         .continuar { margin-top: 30px; width: 100%; }
+        @media (max-width: 768px) {
+            .ticket-container { padding: 12px; }
+            .pasos { flex-wrap: wrap; gap: 10px; font-size: 0.9rem; }
+            .contenido { flex-direction: column; gap: 24px; }
+            .entrada { flex-wrap: wrap; gap: 10px; }
+        }
     </style>
 </head>
 <header>

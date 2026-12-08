@@ -2189,3 +2189,35 @@ button.continuar {
     color: #fff;
     text-decoration: none;
 }  
+
+/* Global responsive adjustments */
+body {
+  overflow-x: hidden;
+}
+
+iframe,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  header img {
+    max-height: 56px;
+    width: auto;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

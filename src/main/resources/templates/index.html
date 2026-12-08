@@ -19,10 +19,66 @@
     <link rel="stylesheet" href="css/slicknav.min.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Scroll suave -->
+    <!-- Scroll suave y mejoras de distribución -->
     <style>
         html {
             scroll-behavior: smooth;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(10, 1, 25, 0.95);
+            backdrop-filter: blur(6px);
+            padding: 8px 0 !important;
+        }
+        header .header__logo img {
+            max-height: 65px;
+            width: auto;
+            max-width: none;
+        }
+        header .header__nav__option {
+            padding: 8px 0 !important;
+        }
+        body {
+            padding-top: 64px;
+        }
+        .hero__item {
+            background-size: contain !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+        #estrenos, #cartelera, #proximamente {
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+        .portfolio-title, .preventa-title {
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        .pelicula-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        @media (max-width: 576px) {
+            #estrenos, #cartelera, #proximamente {
+                padding-top: 36px;
+                padding-bottom: 36px;
+            }
+            .portfolio-title, .preventa-title {
+                margin-bottom: 24px;
+            }
+            .pelicula-slider {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 16px;
+            }
         }
     </style>
 </head>
@@ -38,12 +94,6 @@
                 <div class="col-lg-2">
                     <div class="header__logo">
                         <a href="/"><img src="img/logo/LOGO.png" alt="CineFlix Logo"></a>
-                        <div class="header__nav__social">
-                            <a href="#"><i class="fa fa-facebook"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                            <a href="#"><i class="fa fa-instagram"></i></a>
-                            <a href="#"><i class="fa fa-youtube-play"></i></a>
-                        </div>
                     </div>
                 </div>
                 <div class="col-lg-10">
@@ -73,7 +123,6 @@
             <div class="hero__item set-bg" data-setbg="img/hero/5.png"></div>
         </div>
     </section>
-    <br><br><br>
     <!-- Hero End -->
 
     <!-- Estrenos Begin -->
@@ -105,17 +154,21 @@
     <!-- Cartelera Begin -->
     <section id="cartelera" class="portfolio nuevo">
         <h2 class="portfolio-title">CARTELERA</h2>
-        <div class="row portfolio__gallery">
-            <div class="col-lg-4 col-md-6 col-sm-6 mix" th:each="pelicula : ${peliculasOtras}">
-                <div class="portfolio__item">
-                    <div class="portfolio__item__video set-bg" th:attr="data-setbg=${pelicula.imagenUrl}">
-                        <a th:href="@{'/pelicula/' + ${pelicula.idPelicula}}" class="d-block w-100 h-100"></a>
-                    </div>
-                    <div class="portfolio__item__text text-center">
-                        <a th:href="@{'/pelicula/' + ${pelicula.idPelicula}}" th:text="${pelicula.titulo}"></a>
-                        <ul>
-                            <li th:text="'Duración: ' + ${pelicula.duracionMin} + ' min'">Duración</li>
-                        </ul>
+        <div class="container">
+            <div class="row portfolio__gallery">
+                <div class="col-lg-4 col-md-6 col-sm-6 mix" th:each="pelicula : ${peliculasOtras}">
+                    <div class="portfolio__item">
+                        <div class="portfolio__item__video set-bg" th:attr="data-setbg=${pelicula.imagenUrl}">
+                            <a th:href="@{'/pelicula/' + ${pelicula.idPelicula}}" class="d-block w-100 h-100"></a>
+                        </div>
+                        <div class="portfolio__item__text text-center">
+                            <h4>
+                                <a th:href="@{'/pelicula/' + ${pelicula.idPelicula}}" th:text="${pelicula.titulo}"></a>
+                            </h4>
+                            <ul>
+                                <li th:text="'Duración: ' + ${pelicula.duracionMin} + ' min'">Duración</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
